@@ -105,13 +105,13 @@ extract_weights <- function(model, state_label, path_label, y_order) {
 }
 
 draws_proto  <- extract_weights(fit_A, "1. Proto-Qatari",  "Both Paths", 1)
-draws_pathA  <- extract_weights(fit_D, "2A. F2 First",      "Path A",     2)
-draws_pathB  <- extract_weights(fit_B, "2B. VOT First",     "Path B",     2)
+draws_crisis  <- extract_weights(fit_D, "2A. F2 First",      "Path A",     2)
+draws_hyper  <- extract_weights(fit_B, "2B. VOT First",     "Path B",     2)
 draws_modern <- extract_weights(fit_C, "3. Modern Qatari",  "Both Paths", 3)
 
-posteriors_path_A <- bind_rows(draws_proto, draws_pathA, draws_modern) %>%
+posteriors_path_A <- bind_rows(draws_proto, draws_crisis, draws_modern) %>%
   mutate(State = reorder(State, desc(Order)))
-posteriors_path_B <- bind_rows(draws_proto, draws_pathB, draws_modern) %>%
+posteriors_path_B <- bind_rows(draws_proto, draws_hyper, draws_modern) %>%
   mutate(State = reorder(State, desc(Order)))
 
 data_long_A <- posteriors_path_A %>%
