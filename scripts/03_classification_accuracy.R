@@ -54,14 +54,14 @@ evaluate_state <- function(data, fit_model, state_name, desc) {
 }
 
 res_proto  <- evaluate_state(states$df_proto, fit_A, "1. Proto-Qatari", "Front vowel, short VOT")
-res_pathA  <- evaluate_state(states$df_pathA, fit_D, "2A. Path A",      "Vowel backs first")
-res_pathB  <- evaluate_state(states$df_pathB, fit_B, "2B. Path B",      "Aspiration first")
+res_crisis  <- evaluate_state(states$df_crisis, fit_D, "2A. Path A",      "Vowel backs first")
+res_hyper  <- evaluate_state(states$df_hyper, fit_B, "2B. Path B",      "Aspiration first")
 res_modern <- evaluate_state(states$df_modern, fit_C, "3. Modern Qatari", "Backed vowel, long VOT")
 
 # Assemble multi-panel Figure 3
 final_matrix_layout <- guide_area() / (
-  (res_proto$plot | res_pathA$plot) /
-    (res_pathB$plot | res_modern$plot)
+  (res_proto$plot | res_crisis$plot) /
+    (res_hyper$plot | res_modern$plot)
 )
 
 final_plot <- final_matrix_layout +
@@ -89,6 +89,6 @@ ggsave("output/figures/Figure4_4states.png", plot = final_plot, width = 8, heigh
 
 cat("\n--- BAYESIAN POSTERIOR CLASSIFICATION ACCURACIES (Mean & 95% CrI) ---\n")
 cat("1. Proto-Qatari:     ", res_proto$accuracy, "% [", res_proto$ci[1], "%, ", res_proto$ci[2], "%]\n", sep = "")
-cat("2A. Path A (F2 1st): ", res_pathA$accuracy, "% [", res_pathA$ci[1], "%, ", res_pathA$ci[2], "%]\n", sep = "")
-cat("2B. Path B (VOT 1st):", res_pathB$accuracy, "% [", res_pathB$ci[1], "%, ", res_pathB$ci[2], "%]\n", sep = "")
+cat("2A. Path A (F2 1st): ", res_crisis$accuracy, "% [", res_crisis$ci[1], "%, ", res_crisis$ci[2], "%]\n", sep = "")
+cat("2B. Path B (VOT 1st):", res_hyper$accuracy, "% [", res_hyper$ci[1], "%, ", res_hyper$ci[2], "%]\n", sep = "")
 cat("3. Modern Qatari:    ", res_modern$accuracy, "% [", res_modern$ci[1], "%, ", res_modern$ci[2], "%]\n", sep = "")
