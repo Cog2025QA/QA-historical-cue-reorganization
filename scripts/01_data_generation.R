@@ -49,6 +49,14 @@ r_vot_lnorm <- function(z, m, sd) {
   exp(log(m) - sl^2 / 2 + sl * z)
 }
 
+# Truncated normal transformer for F2 (enforces physiological lower bound)
+trunc_z <- function(z, m, sd, lower = 500) {
+  p0 <- pnorm(lower, m, sd)
+  # Guard against numerical precision limits at extreme p0
+  p0 <- pmin(pmax(p0, 0), 1 - 1e-12)
+  qnorm(p0 + pnorm(z) * (1 - p0))
+}
+
 # Shift parameters
 shift_f2  <- 450   # Undo vowel backing (adds F2 to plain)
 shift_vot <- -35   # Undo aspiration (reduces plain VOT mean)
@@ -60,7 +68,8 @@ build_state <- function(f2_shift = 0, vot_shift = 0) {
       sd_vot   = ifelse(category == "plain", vot_sd * (m_vot / vot_m), vot_sd),
       m_f2     = ifelse(category == "plain", f2_m  + f2_shift,  f2_m),
       vot      = r_vot_lnorm(z_vot, m_vot, sd_vot),
-      f2       = m_f2 + f2_sd * z_f2,
+      # Apply truncated z-score to enforce F2 >= 400 Hz
+      f2       = m_f2 + f2_sd * trunc_z(z_f2, m_f2, f2_sd, lower = 500),
       category = factor(category, levels = c("plain", "emphatic")),
       study    = factor(study)
     ) %>%
