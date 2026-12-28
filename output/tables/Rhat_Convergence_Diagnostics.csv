@@ -1,0 +1,13 @@
+"State","Parameter","Rhat"
+"1. Proto-Qatari","Intercept",1
+"1. Proto-Qatari","vot_scaled",1.001
+"1. Proto-Qatari","f2_scaled",1
+"2A. Path A: Vowel Backs First","Intercept",1.001
+"2A. Path A: Vowel Backs First","vot_scaled",1
+"2A. Path A: Vowel Backs First","f2_scaled",1.003
+"2B. Path B: Aspiration First","Intercept",1.003
+"2B. Path B: Aspiration First","vot_scaled",1.003
+"2B. Path B: Aspiration First","f2_scaled",1.001
+"3. Modern Qatari","Intercept",1.003
+"3. Modern Qatari","vot_scaled",1.001
+"3. Modern Qatari","f2_scaled",1
