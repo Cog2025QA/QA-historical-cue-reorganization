@@ -1,0 +1,8 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rhistory
+
+# Optional: uncomment if you prefer users to refit models locally
+# output/models/*.rds
