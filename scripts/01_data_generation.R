@@ -5,6 +5,15 @@
 
 library(dplyr)
 library(tidyr)
+library(ggplot2)
+library(patchwork)
+library(brms)
+library(tidybayes)
+library(loo)
+library(ggh4x)
+library(bayesplot)
+library(purrr)
+library(furrr)
 
 set.seed(42)
 
