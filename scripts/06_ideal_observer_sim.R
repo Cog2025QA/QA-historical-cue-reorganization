@@ -28,23 +28,34 @@ s <- study_specs |>
   )
 
 N <- 2000
-set.seed(42)
-z1 <- rnorm(N); z2 <- rnorm(N); z3 <- rnorm(N); z4 <- rnorm(N)
-z12_sq <- z1^2 + z2^2
-z34_sq <- z3^2 + z4^2
+z1 <- rnorm(N)
+z2 <- rnorm(N)
+z3 <- rnorm(N)
+z4 <- rnorm(N)
 
 sl <- function(m, sd) sqrt(log1p((sd / m)^2))
+
+f2_floor <- 400
+trunc_z <- function(z, m, sd, lower = f2_floor) {
+  p0 <- pnorm(lower, m, sd)
+  qnorm(p0 + pnorm(z) * (1 - p0))
+}
 
 accuracy <- function(pv, pv_sd, ev, ev_sd, pf, pf_sd, ef, ef_sd) {
   sp <- sl(pv, pv_sd); mp <- log(pv) - sp^2 / 2
   se <- sl(ev, ev_sd); me <- log(ev) - se^2 / 2
   
-  c2 <- 2 * log((se * ef_sd) / (sp * pf_sd))
+  zfp <- trunc_z(z2, pf, pf_sd)
+  zfe <- trunc_z(z4, ef, ef_sd)
+  
+  c2 <- 2 * log((se * ef_sd) / (sp * pf_sd)) +
+    2 * (pnorm(f2_floor, ef, ef_sd, lower.tail = FALSE, log.p = TRUE) -
+           pnorm(f2_floor, pf, pf_sd, lower.tail = FALSE, log.p = TRUE))
   dm <- mp - me
   df <- pf - ef
   
-  llr_p <- c2 - z12_sq + ((dm + sp * z1) / se)^2 + ((df + pf_sd * z2) / ef_sd)^2
-  llr_e <- c2 + z34_sq - ((-dm + se * z3) / sp)^2 - ((-df + ef_sd * z4) / pf_sd)^2
+  llr_p <- c2 - (z1^2 + zfp^2) + ((dm + sp * z1) / se)^2 + ((df + pf_sd * zfp) / ef_sd)^2
+  llr_e <- c2 + (z3^2 + zfe^2) - ((-dm + se * z3) / sp)^2 - ((-df + ef_sd * zfe) / pf_sd)^2
   
   (mean(llr_p > 0) + mean(llr_e <= 0)) / 2
 }
